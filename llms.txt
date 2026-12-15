@@ -1,0 +1,8 @@
+# Thermal Loom UI
+Three native Web Components for reviewing already-recorded environmental measurements. No equipment control, accounts, notifications or runtime dependencies.
+- [README](README.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Accessibility](docs/ACCESSIBILITY.md)
+- [Sample Aperture](aperture-sampler/README.md)
+- [Gradient Comparator](gradient-comparator/README.md)
+- [Band Preview](band-preview/README.md)
