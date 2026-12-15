@@ -1,4 +1,7 @@
 # Thermal Loom UI
+
+[Live gallery](https://brajesh31-dev.github.io/thermal-loom-ui/) · [Versioned downloads](https://github.com/brajesh31-dev/thermal-loom-ui/releases)
+
 An etched-copper temperature reading room: radiant ceramic shutters disclose a sample interval; balanced lacquered thermometers show a signed difference; three lantern windows rehearse a threshold policy. The components are passive visualizations, not thermostats or alarms.
 
 ## Table of contents
@@ -11,7 +14,7 @@ An etched-copper temperature reading room: radiant ceramic shutters disclose a s
 Serve the checkout from a local static server (for example `python3 -m http.server 4173`) and open `http://localhost:4173`. Each control runs on the main gallery and in a standalone relative route that imports only one component.
 
 ## Use the instruments
-Copy the browser module from its directory and load it with `<script type="module">`, or use the umbrella entry when more than one control is needed. Packages in this checkout are locally packable; the package names below do not imply that any registry publication exists.
+Copy the browser module from its directory and load it with `<script type="module">`, or use the umbrella entry when more than one control is needed. The table lists independent GitHub Packages.
 
 | Instrument | Standalone module | Local package name |
 | --- | --- | --- |
@@ -35,3 +38,7 @@ Run `npm test`, `npm run test:packages` (packs and installs four tarballs offlin
 
 ## Project files
 [Architecture and flowchart](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Asset notice](NOTICE.md) · [MIT license](LICENSE).
+
+## Install from GitHub Packages
+
+Configure the `@brajesh31-dev` scope for `https://npm.pkg.github.com` and authenticate before running `npm install @brajesh31-dev/thermal-loom-ui@1.0.0`. Install one instrument by using a package name from the table. Do not commit registry credentials. Browser-only projects can use the tagged archives.
