@@ -1,0 +1,33 @@
+{
+  "name": "@brajesh31-dev/thermal-loom-ui",
+  "version": "1.0.0",
+  "description": "Three passive environmental comparison instruments with original ceramic and etched-copper art",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": {
+    ".": "./thermal-loom-ui.js",
+    "./aperture-sampler": "./aperture-sampler/aperture-sampler.js",
+    "./gradient-comparator": "./gradient-comparator/gradient-comparator.js",
+    "./band-preview": "./band-preview/band-preview.js"
+  },
+  "files": [
+    "thermal-loom-ui.js",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "aperture-sampler/aperture-sampler.js",
+    "gradient-comparator/gradient-comparator.js",
+    "band-preview/band-preview.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "test:packages": "node tests/packages.mjs",
+    "build": "node tools/build.mjs"
+  }
+}
