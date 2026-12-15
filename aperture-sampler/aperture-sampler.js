@@ -26,7 +26,7 @@ const markup=`<style>
 *{box-sizing:border-box}svg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;cursor:crosshair;overflow:visible}
 .vane{transform:translateY(var(--lift));transition:transform 240ms cubic-bezier(.18,.78,.28,1.24);transition-delay:var(--delay)}
 .strip{fill:url(#ceramic);stroke:#eac093;stroke-width:.7}.etch{stroke:#573026;opacity:.7;fill:none}.heat{fill:#fff295;opacity:0;transition:opacity 220ms 120ms}.is-open .strip{fill:url(#opened)} .is-open .heat{opacity:.44}.is-open .vane{transform:translateY(calc(var(--lift) - 8px))}
-.shine{stroke:#ffd59c;stroke-width:1.6;opacity:.3;transition:opacity 260ms 160ms}.draft .shine{opacity:.72}
+.group-guide{fill:none;stroke:#ffe1af;stroke-width:1.3;stroke-dasharray:3 2;opacity:.8;pointer-events:none}.shine{stroke:#ffd59c;stroke-width:1.6;opacity:.3;transition:opacity 260ms 160ms}.draft .shine{opacity:.72}
 .stop{fill:#ffcf84;stroke:#371714;stroke-width:2}.graticule{fill:#e0a87a;font:11px ui-monospace,monospace}
 fieldset{margin:.8rem 0;padding:.8rem;display:flex;flex-wrap:wrap;gap:.85rem;border:1px solid var(--edge);border-radius:.55rem}
 legend{padding:0 .4rem}.input{display:grid;gap:.25rem;flex:1 1 7rem}select{font:inherit;background:#38201c;color:#ffe9c5;padding:.55rem;border:1px solid #b78460;border-radius:.35rem;min-height:44px}
@@ -34,7 +34,7 @@ legend{padding:0 .4rem}.input{display:grid;gap:.25rem;flex:1 1 7rem}select{font:
 table{border-collapse:collapse;width:100%;margin-top:.75rem;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid var(--edge);padding:.35rem}
 @media(prefers-reduced-motion:reduce){.vane,.heat,.shine{transition:none}}
 </style>
-<svg viewBox="0 0 720 260" role="img" aria-label="Radiant shutter plot. Native controls below provide all selection operations.">${frame}<g class="marks"></g><g class="edges"><path class="shine" d=""/><circle class="stop first" cy="200" r="5"/><circle class="stop last" cy="200" r="5"/></g></svg>
+<svg viewBox="0 0 720 260" role="img" aria-label="Radiant shutter plot. Native controls below provide all selection operations.">${frame}<g class="marks"></g><g class="group-guides" aria-hidden="true"></g><g class="edges"><path class="shine" d=""/><circle class="stop first" cy="200" r="5"/><circle class="stop last" cy="200" r="5"/></g></svg>
 <fieldset><legend>Sample aperture</legend><label class="input">First reading<select class="start"></select></label><label class="input">Last reading<select class="end"></select></label><label class="input">Visible resolution<select class="resolution"><option value="1">Every reading</option><option value="2">2 per shutter</option><option value="3">3 per shutter</option><option value="4">4 per shutter</option></select></label></fieldset>
 <p class="read" aria-live="polite"></p><details><summary>Read grouped values</summary><table><thead><tr><th>Samples</th><th>Mean</th></tr></thead><tbody></tbody></table></details>`;
 export class ApertureSampler extends HTMLElement{
@@ -42,7 +42,7 @@ export class ApertureSampler extends HTMLElement{
   constructor(){
     super();const root=this.attachShadow({mode:'open'});root.innerHTML=markup;
     const q=s=>root.querySelector(s);
-    this.#dom={root,svg:q('svg'),marks:q('.marks'),edges:q('.edges'),start:q('.start'),end:q('.end'),resolution:q('.resolution'),read:q('.read'),body:q('tbody')};
+    this.#dom={root,svg:q('svg'),marks:q('.marks'),guides:q('.group-guides'),edges:q('.edges'),start:q('.start'),end:q('.end'),resolution:q('.resolution'),read:q('.read'),body:q('tbody')};
     for(const key of ['start','end','resolution'])this.#dom[key].addEventListener('change',()=>{
       const next={...this.#current,[key]:Number(this.#dom[key].value)};
       if(key==='start'&&next.start>next.end)next.end=next.start;
@@ -116,9 +116,14 @@ export class ApertureSampler extends HTMLElement{
     const left=68+slot*(start+.5),right=68+slot*(end+.5);
     d.edges.querySelector('.first').setAttribute('cx',left);d.edges.querySelector('.last').setAttribute('cx',right);
     d.edges.querySelector('path').setAttribute('d',`M${left} 200H${right}`);
+    const stats=summarize(this.#samples,{start,end,resolution}),bottom=Math.min(...this.#samples),span=Math.max(2,Math.max(...this.#samples)-bottom);
+    d.guides.innerHTML=resolution===1?'':stats.groups.map(group=>{
+      const x=68+slot*group.start+2,right=68+slot*(group.end+1)-2,y=178-67*(group.mean-bottom)/span;
+      return `<path class="group-guide" d="M${x} ${y-4}v4H${right}v-4"/>`;
+    }).join('');
     if(this.#drag)return;
     d.start.value=start;d.end.value=end;
-    const s=this.statistics,f=v=>v.toFixed(1)+'°C';
+    const s=stats,f=v=>v.toFixed(1)+'°C';
     d.read.textContent=`${s.count} readings · ${f(s.min)} low · ${f(s.max)} high · ${f(s.mean)} mean`;
     d.body.innerHTML=s.groups.map(g=>`<tr><td>${g.start+1}–${g.end+1}</td><td>${f(g.mean)}</td></tr>`).join('');
   }
