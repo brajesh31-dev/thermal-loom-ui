@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/thermal-loom-ui-gradient-comparator",
+  "version": "1.0.0",
+  "description": "Compare two indoor/outdoor observations, swap the readings, and report the signed difference to a tenth of a degree.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./gradient-comparator.js",
+  "files": [
+    "gradient-comparator.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
