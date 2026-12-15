@@ -124,16 +124,18 @@ try{
   await touch('touchStart',5);await touch('touchMove',12);await delay(65);await touch('touchEnd');
   assert.deepEqual(await run('widget.window'),{start:5,end:12,resolution:1});
   assert.equal(await run("getComputedStyle(el('.vane')).transitionDuration"),'0s');
-  const tap=async (selector)=>{
-   const pos=await run(`(()=>{const r=el(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+  const centerOfSwap = "(()=>{const r=el('.swap').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()";
+  const centerOfFinalSample = "(()=>{const r=el('[data-index=\"7\"]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()";
+  const tap=async (point)=>{
+   const pos=await (point==='swap' ? run(centerOfSwap) : run(centerOfFinalSample));
    await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...pos,id:0}]});
    await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   };
   await isolate('gradient-comparator');await run("el('.swap').scrollIntoView({block:'center'})");await delay(120);
-  await tap('.swap');await delay(80);assert.equal(await run('widget.readings.difference'),-4.2);
+  await tap('swap');await delay(80);assert.equal(await run('widget.readings.difference'),-4.2);
   assert.equal(await run("getComputedStyle(el('.arm')).transitionDuration"),'0s');
   await isolate('band-preview');await run("el('[data-index=\"7\"]').scrollIntoView({block:'center'})");await delay(120);
-  await tap('[data-index="7"]');await delay(80);
+  await tap('final-sample');await delay(80);
   assert.equal(await run('widget.position'),7);
   assert.match(await run("el('.read').textContent"),/Above band/);
   assert.equal(await run("getComputedStyle(el('.warm .lower')).transitionDuration"),'0s');
