@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/thermal-loom-ui-band-preview",
+  "version": "1.0.0",
+  "description": "Replay a local sequence through a low/high band with reset hysteresis. No alerts are sent and no hardware is controlled.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./band-preview.js",
+  "files": [
+    "band-preview.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
