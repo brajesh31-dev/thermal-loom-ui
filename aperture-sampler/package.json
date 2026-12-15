@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/thermal-loom-ui-aperture-sampler",
+  "version": "1.0.0",
+  "description": "Bracket recorded readings and choose display resolution. Measurements are not changed by the display grouping.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./aperture-sampler.js",
+  "files": [
+    "aperture-sampler.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
