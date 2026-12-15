@@ -29,5 +29,8 @@
     "test:browser": "node tests/chromium.mjs",
     "test:packages": "node tests/packages.mjs",
     "build": "node tools/build.mjs"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
